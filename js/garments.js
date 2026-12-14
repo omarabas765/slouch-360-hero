@@ -376,28 +376,17 @@
     '</svg>';
   }
 
-  // Sleek brushed-steel boutique clip-hanger SVG that grips the top edge of the studio card
-  // Hook tip sits at exact (54%, 16/76) of the top hanger bar so it latches directly onto the 360° steel rail
-  var CLIP_HANGER_SVG =
-    '<svg class="clip-hanger-svg" viewBox="0 0 300 76" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">' +
-      // Top silver hook wrapping over the circular rail
-      '<path d="M150 48 L150 26 C150 8 173 6 173 21 C173 29 168 33 162 32" fill="none" stroke="url(#gMetal)" stroke-width="3.8" stroke-linecap="round"/>' +
-      // Center stem collar
-      '<rect x="145" y="42" width="10" height="10" rx="2.5" fill="url(#gMetal)" stroke="#000" stroke-opacity=".22" stroke-width=".6"/>' +
-      // Horizontal boutique clamp bar
-      '<rect x="44" y="51" width="212" height="7" rx="3.5" fill="url(#gMetal)" stroke="#000" stroke-opacity=".2" stroke-width=".6"/>' +
-      '<line x1="48" y1="53" x2="252" y2="53" stroke="#fff" stroke-opacity=".75" stroke-width="1.2" stroke-linecap="round"/>' +
-      // Twin brushed-steel garment clips gripping the top edge of the studio card
-      '<g>' +
-        '<rect x="64" y="56" width="18" height="19" rx="3" fill="url(#gMetal)" stroke="#000" stroke-opacity=".24" stroke-width=".8"/>' +
-        '<rect x="67" y="69" width="12" height="5" rx="1.5" fill="#232325" fill-opacity=".85"/>' +
-        '<line x1="68" y1="60" x2="78" y2="60" stroke="#fff" stroke-opacity=".6" stroke-width="1"/>' +
-      '</g>' +
-      '<g>' +
-        '<rect x="218" y="56" width="18" height="19" rx="3" fill="url(#gMetal)" stroke="#000" stroke-opacity=".24" stroke-width=".8"/>' +
-        '<rect x="221" y="69" width="12" height="5" rx="1.5" fill="#232325" fill-opacity=".85"/>' +
-        '<line x1="222" y1="60" x2="232" y2="60" stroke="#fff" stroke-opacity=".6" stroke-width="1"/>' +
-      '</g>' +
+  // Tailored brushed-steel tank hanger SVG layered behind the native HD <img> cutout
+  // Hook sits at exact (162, 16) = (54%, 4%) in 300x400 coordinate space
+  var TANK_HANGER_SVG =
+    '<svg class="hd-hanger-svg" viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">' +
+      '<path d="M150 53 C130 53 114 63 99 66 L77 69 Q72 70 73 74 Q74 77 80 77 L106 72 C122 69 136 62 150 62 C164 62 178 69 194 72 L220 77 Q226 77 227 74 Q228 70 223 69 L201 66 C186 63 170 53 150 53 Z" fill="#000" fill-opacity=".12" transform="translate(0 3)" filter="url(#gSoft2)"/>' +
+      '<path d="M150 53 C130 53 114 63 99 66 L77 69 Q72 70 73 74 Q74 77 80 77 L106 72 C122 69 136 62 150 62 C164 62 178 69 194 72 L220 77 Q226 77 227 74 Q228 70 223 69 L201 66 C186 63 170 53 150 53 Z" fill="url(#gMetal)" stroke="#000" stroke-opacity=".18" stroke-width=".7"/>' +
+      '<path d="M77 70 L99 67 C114 64 130 54.5 150 54.5 C170 54.5 186 64 201 67 L223 70" fill="none" stroke="#fff" stroke-opacity=".78" stroke-width="1.2" stroke-linecap="round"/>' +
+      '<rect x="74" y="69" width="10" height="7" rx="3" fill="#2a2a2c" fill-opacity=".85" transform="rotate(-10 79 72)"/>' +
+      '<rect x="216" y="69" width="10" height="7" rx="3" fill="#2a2a2c" fill-opacity=".85" transform="rotate(10 221 72)"/>' +
+      '<path d="M150 53 L150 28 C150 9 174 7 174 23 C174 31 169 35 163 34" fill="none" stroke="url(#gMetal)" stroke-width="3.6" stroke-linecap="round"/>' +
+      '<rect x="145.5" y="45" width="9" height="10" rx="2.5" fill="url(#gMetal)" stroke="#000" stroke-opacity=".22" stroke-width=".6"/>' +
     '</svg>';
 
   function renderProduct(product, colorObj, opts) {
@@ -410,11 +399,9 @@
       if (opts.plain) {
         return '<img class="garment-plain-img" src="' + img + '" alt="' + alt + '" draggable="false">';
       }
-      return '<div class="studio-hang">' +
-        CLIP_HANGER_SVG +
-        '<div class="studio-card">' +
-          '<img class="studio-photo" src="' + img + '" alt="' + alt + '" draggable="false">' +
-        '</div>' +
+      return '<div class="hd-hang">' +
+        TANK_HANGER_SVG +
+        '<img class="hd-garment-img" src="' + img + '" alt="' + alt + '" draggable="false">' +
       '</div>';
     }
     return render(product.type, col.hex, { stitch: product.stitch });

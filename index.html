@@ -4,14 +4,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SLOUCH — 360° Ribbed Collection</title>
-    <meta name="description"
-        content="Heavyweight essentials hanging on an interactive 360° 3D rack. Spin, pick your size, and add to cart without leaving the page.">
+    <title>SLOUCH — Straight Off The Rail</title>
+    <meta name="description" content="Egyptian cotton ribbed essentials hanging straight off the rail. Pick your variation and add to cart in two clicks.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Inter:wght@400;500;600;700&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/hero.css">
 </head>
@@ -27,100 +24,46 @@
         </nav>
         <div class="header-actions">
             <button class="icon-btn" type="button" aria-label="Search">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
-                    <circle cx="11" cy="11" r="7" />
-                    <path d="m20 20-3.5-3.5" />
-                </svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
             </button>
             <button class="icon-btn cart-btn" type="button" aria-label="Open cart">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
-                    stroke-linejoin="round">
-                    <path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8Z" />
-                    <path d="M9 8V6.5a3 3 0 0 1 6 0V8" />
-                </svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
                 <span class="cart-count is-empty">0</span>
             </button>
         </div>
     </header>
 
     <main>
-        <!-- ================= 3D 360° HERO ================= -->
+        <!-- ================= HORIZONTAL FULL-WIDTH RAIL HERO ================= -->
         <section class="hero" aria-labelledby="heroTitle">
             <span class="hero-word" aria-hidden="true">SLOUCH</span>
 
             <div class="hero-top">
-                <span class="hero-eyebrow"><span class="live" aria-hidden="true"></span> Made in Egypt — 360° Rack</span>
-                <span class="hero-hint">Drag to spin · click any piece in back to bring it forward</span>
+                <span class="hero-eyebrow"><span class="live" aria-hidden="true"></span> Made in Egypt — Ribbed Collection</span>
+                <span class="hero-hint">Hover the rail · tap <strong>Add to cart</strong> to pick your size</span>
             </div>
 
-            <!-- 3D Circular Rack Stage -->
-            <div class="rack-wrap">
-                <button class="rack-nav rack-nav--prev" id="rackPrev" type="button" aria-label="Previous garment">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-                        stroke-linejoin="round">
-                        <path d="M15 18l-6-6 6-6" />
-                    </svg>
-                </button>
-
-                <div class="rack-stage" id="rackStage" role="region" aria-roledescription="360 degree carousel"
-                    aria-label="Hanging garments on a circular rack" tabindex="0">
-                    <!-- Studio floor shadow ellipse -->
-                    <div class="rack-floor-shadow" aria-hidden="true"></div>
-
-                    <!-- Ceiling rods & Back half of the 3D oval rail -->
-                    <svg class="rack-ring rack-ring--back" id="ringBack" aria-hidden="true"></svg>
-
-                    <!-- Hanging garments placed in 3D circular coordinates -->
-                    <ul class="rack-items" id="rail" aria-label="Products on the circular rail"></ul>
-
-                    <!-- Front half of the 3D oval rail (passes in front of back garments, behind front garments) -->
-                    <svg class="rack-ring rack-ring--front" id="ringFront" aria-hidden="true"></svg>
-                </div>
-
-                <button class="rack-nav rack-nav--next" id="rackNext" type="button" aria-label="Next garment">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-                        stroke-linejoin="round">
-                        <path d="M9 18l6-6-6-6" />
-                    </svg>
-                </button>
-            </div>
-
-            <!-- Active Front Product Dock (Title link, price, colors, Add to cart) -->
-            <div class="active-dock" id="activeDock" aria-live="polite">
-                <div class="dock-counter">
-                    <span class="dock-index" id="dockIndex">01 / 07</span>
-                    <div class="dock-pips" id="dockPips" role="tablist" aria-label="Choose garment on rack"></div>
-                </div>
-                <div class="dock-card">
-                    <div class="dock-main">
-                        <a class="dock-title" id="dockTitle" href="#">
-                            <span class="dock-title-text"></span>
-                            <svg class="dock-title-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M7 17L17 7M9 7h8v8" />
-                            </svg>
-                        </a>
-                        <div class="dock-meta">
-                            <span class="dock-price" id="dockPrice"></span>
-                            <span class="dock-sep" aria-hidden="true">·</span>
-                            <span class="dock-color-name" id="dockColorName"></span>
-                            <span class="item-dots" id="dockDots" role="group" aria-label="Preview colors"></span>
-                        </div>
+            <div class="rail-area">
+                <span class="rail-end rail-end--l" aria-hidden="true"></span>
+                <span class="rail-end rail-end--r" aria-hidden="true"></span>
+                <div class="rail-scroller" id="railScroller">
+                    <div class="rail-inner">
+                        <div class="rail-bar" aria-hidden="true"></div>
+                        <ul class="rail" id="rail" aria-label="Products hanging on the rail"></ul>
                     </div>
-                    <button type="button" class="add-btn dock-add" id="dockAddBtn" aria-haspopup="dialog"
-                        aria-expanded="false">
-                        <span class="add-btn-plus" aria-hidden="true">+</span> Add to cart
-                    </button>
                 </div>
             </div>
+            <p class="swipe-hint" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 12h16M15 7l5 5-5 5M9 7l-5 5 5 5"/></svg>
+                Swipe along the rail
+            </p>
 
             <div class="hero-bottom">
                 <h1 id="heroTitle" class="hero-title">Straight off<br><em>the</em> rail.</h1>
                 <div class="hero-side">
-                    <p>Spin the rack to explore the SLOUCH ribbed collection in 360°. Click a title for full specs, or tap Add to cart to choose your variation right here.</p>
+                    <p>Signature Egyptian cotton ribbed tanks, hanging straight off the rail. Click any title for full details, or tap Add to cart to choose your variation right here.</p>
                     <div class="hero-ctas">
                         <a class="btn btn-primary" href="#collection">Shop all <span class="arrow" aria-hidden="true">→</span></a>
-                        <button class="btn btn-ghost" type="button" id="spinDemoBtn">Spin rack ↻</button>
                     </div>
                 </div>
             </div>
@@ -138,7 +81,7 @@
             <div class="collection-head">
                 <div>
                     <p class="collection-kicker">Full lineup</p>
-                    <h2 id="collectionTitle" class="collection-title">Shop Drop 04</h2>
+                    <h2 id="collectionTitle" class="collection-title">Shop Ribbed Tanks</h2>
                 </div>
                 <div class="filter-bar" role="tablist" aria-label="Filter by category">
                     <button type="button" class="filter-pill is-active" role="tab" aria-selected="true" data-filter="all">All (7)</button>
@@ -155,7 +98,7 @@
         <div class="footer-inner">
             <a class="logo" href="index.html">SLOUCH</a>
             <p class="footer-note">Egyptian cotton ribbed essentials · Made in Egypt</p>
-            <a class="footer-top" href="#">Back to rack ↑</a>
+            <a class="footer-top" href="#">Back to rail ↑</a>
         </div>
     </footer>
 
@@ -166,10 +109,7 @@
             <div class="drawer-head">
                 <h2 id="cartTitle">Your bag <span class="drawer-count"></span></h2>
                 <button class="icon-btn drawer-close" type="button" data-close aria-label="Close cart">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
-                        stroke-linecap="round">
-                        <path d="M6 6l12 12M18 6 6 18" />
-                    </svg>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
                 </button>
             </div>
             <div class="drawer-body">
@@ -186,8 +126,7 @@
                     <div class="ship-bar"><span></span></div>
                 </div>
                 <div class="subtotal-row"><span>Subtotal</span><span class="cart-subtotal"></span></div>
-                <button class="btn btn-primary checkout-btn" type="button">Checkout <span class="arrow"
-                        aria-hidden="true">→</span></button>
+                <button class="btn btn-primary checkout-btn" type="button">Checkout <span class="arrow" aria-hidden="true">→</span></button>
                 <p class="drawer-note">Shipping &amp; taxes calculated at checkout.</p>
             </div>
         </div>
@@ -198,6 +137,7 @@
     <script src="js/data.js"></script>
     <script src="js/garments.js"></script>
     <script src="js/cart.js"></script>
+    <script src="js/swing.js"></script>
     <script src="js/picker.js"></script>
     <script src="js/hero.js"></script>
 </body>

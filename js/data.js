@@ -16,15 +16,15 @@ window.money = function (value) {
   }).format(value);
 };
 
-// All 7 real SLOUCH high-resolution studio photos (untouched original JPEGs for maximum fabric clarity)
+// All 7 real SLOUCH high-resolution transparent PNG cutouts (1086x1448 HD)
 var ALL_COLORS = [
-  { name: 'Blush Pink',     hex: '#e8a7c1', image: 'images/1.jpeg' },
-  { name: 'Midnight Navy',  hex: '#252e4d', image: 'images/2.jpeg' },
-  { name: 'Butter Yellow',  hex: '#f1e295', image: 'images/3.jpeg' },
-  { name: 'Espresso Brown', hex: '#58362a', image: 'images/4.jpeg' },
-  { name: 'Forest Green',   hex: '#2d3e31', image: 'images/5.jpeg' },
-  { name: 'Pure White',     hex: '#f4f4f2', image: 'images/6.jpeg' },
-  { name: 'Soft Lilac',     hex: '#b793c8', image: 'images/7.jpeg' }
+  { name: 'Blush Pink',     hex: '#e8a7c1', image: 'images/cutouts/1.png' },
+  { name: 'Midnight Navy',  hex: '#252e4d', image: 'images/cutouts/2.png' },
+  { name: 'Butter Yellow',  hex: '#f1e295', image: 'images/cutouts/3.png' },
+  { name: 'Espresso Brown', hex: '#58362a', image: 'images/cutouts/4.png' },
+  { name: 'Forest Green',   hex: '#2d3e31', image: 'images/cutouts/5.png' },
+  { name: 'Pure White',     hex: '#f4f4f2', image: 'images/cutouts/6.png' },
+  { name: 'Soft Lilac',     hex: '#b793c8', image: 'images/cutouts/7.png' }
 ];
 
 function colorsStartingWith(name) {
