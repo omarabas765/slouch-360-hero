@@ -14,7 +14,7 @@
   var N = PRODUCTS.length;
   var hero, stage, rail, arcRailSvg;
   var centerMeta, centerTitle, centerTitleText, centerPrice, centerCount, centerPips;
-  var miniSingle, miniBody, miniBack;
+  var miniSingle, miniBody, miniBack, miniFullLink;
   var qa, qaBackdrop;
 
   var items = [];
@@ -111,12 +111,12 @@
     var itemW = sample ? sample.offsetWidth : 220;
     var itemH = itemW * (4 / 3);
 
-    // Rail starts directly from the header bottom at inset margins and curves gracefully downward
-    var inset = w < 760 ? 12 : Math.max(48, w * 0.055);
+    // Rail starts directly from the header bottom with clean safe margins clear of .hero-top labels
+    var inset = w < 820 ? 18 : Math.max(175, w * 0.13);
     var xStart = inset;
     var xEnd = w - inset;
-    var drop = w < 760 ? 64 : Math.min(118, Math.max(82, h * 0.21));
-    var spacing = w < 760 ? Math.max(150, w * 0.42) : Math.max(175, Math.min(238, (xEnd - xStart) / 6.2));
+    var drop = w < 820 ? 64 : Math.min(110, Math.max(78, h * 0.20));
+    var spacing = w < 820 ? Math.max(150, w * 0.42) : Math.max(170, Math.min(228, (xEnd - xStart) / 5.8));
 
     geo = { w: w, h: h, xStart: xStart, xEnd: xEnd, drop: drop, spacing: spacing, itemW: itemW, itemH: itemH };
 
@@ -188,7 +188,7 @@
     targetPos = Math.round(targetPos) + dir;
   }
 
-  /* ---------------- Inline Mini Single-Product View ---------------- */
+  /* ---------------- Inline Enlarged Mini Single-Product Card ---------------- */
   function openMiniSingle(item) {
     if (detailMode) return;
     closeAllSizePickers();
@@ -197,14 +197,15 @@
     miniSingle.setAttribute('aria-hidden', 'false');
 
     var p = item.product;
+    miniFullLink.href = productUrl(p, item.color);
+
     var picker = Picker.create(p, {
       color: item.color,
-      compact: true,
+      compact: false,
       onColorChange: function (col) {
         item.color = col.name;
         item.mediaEl.innerHTML = Garment.renderProduct(p, col);
-        var fullLink = miniBody.querySelector('.mini-full-link');
-        if (fullLink) fullLink.href = productUrl(p, col.name);
+        miniFullLink.href = productUrl(p, col.name);
       },
       onAdd: function (r) {
         CartUI.toast(
@@ -217,10 +218,14 @@
     });
 
     miniBody.innerHTML =
-      (p.badge ? '<span class="mini-badge">' + esc(p.badge) + '</span>' : '') +
-      '<h2 class="mini-title">' + esc(p.name) + '</h2>' +
-      '<div class="mini-price">' + money(p.price) + '</div>' +
-      '<p class="mini-desc">' + esc(p.description) + '</p>';
+      '<div class="mini-header">' +
+        (p.badge ? '<span class="mini-badge">' + esc(p.badge) + '</span>' : '') +
+        '<div class="mini-title-row">' +
+          '<h2 class="mini-title">' + esc(p.name) + '</h2>' +
+          '<div class="mini-price">' + money(p.price) + '</div>' +
+        '</div>' +
+        '<p class="mini-desc">' + esc(p.description) + '</p>' +
+      '</div>';
     miniBody.appendChild(picker.el);
 
     var ul = document.createElement('ul');
@@ -228,11 +233,10 @@
     ul.innerHTML = p.details.map(function (d) { return '<li>' + esc(d) + '</li>'; }).join('');
     miniBody.appendChild(ul);
 
-    var link = document.createElement('a');
-    link.className = 'mini-full-link';
-    link.href = productUrl(p, item.color);
-    link.innerHTML = 'Open full product page <span aria-hidden="true">↗</span>';
-    miniBody.appendChild(link);
+    var trust = document.createElement('div');
+    trust.className = 'mini-trust';
+    trust.innerHTML = '<span>Free shipping over ' + money(STORE.freeShippingAt) + '</span><span>·</span><span>Free 30-day returns</span>';
+    miniBody.appendChild(trust);
 
     setTimeout(function () { miniBack.focus(); }, 80);
   }
@@ -288,12 +292,12 @@
       var isCenter = (i === activeIdx && dist < 0.35);
       var opacity = dist > 2.85 ? Math.max(0, 1 - (dist - 2.85) / 0.55) : 1;
 
-      // In Mini Single mode: active garment glides cleanly to left spotlight, others fade out
+      // In Mini Single mode: active garment glides cleanly to spacious left spotlight, others fade out
       if (detailProgress > 0.001) {
         if (i === activeIdx) {
-          var focusX = mobile ? cx : geo.w * 0.28;
-          var focusY = mobile ? geo.drop * 0.6 : railY(focusX);
-          var focusScale = mobile ? 1.02 : 1.32;
+          var focusX = mobile ? cx : geo.w * 0.25;
+          var focusY = mobile ? geo.drop * 0.55 : railY(focusX);
+          var focusScale = mobile ? 1.0 : 1.42;
           hx = hx + (focusX - hx) * detailProgress;
           hy = hy + (focusY - hy) * detailProgress;
           scale = scale + (focusScale - scale) * detailProgress;
@@ -600,6 +604,7 @@
     miniSingle = document.getElementById('miniSingle');
     miniBody = document.getElementById('miniBody');
     miniBack = document.getElementById('miniBack');
+    miniFullLink = document.getElementById('miniFullLink');
     qa = document.getElementById('quickAdd');
     qaBackdrop = document.getElementById('qaBackdrop');
 

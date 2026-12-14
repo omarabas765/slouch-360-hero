@@ -1,23 +1,7 @@
 /* =========================================================
-   Base / shared styles: tokens, header, buttons, picker,
-   cart drawer, toast
+   Base / shared styles: header, buttons, picker,
+   cart drawer, toast (uses design tokens from tokens.css)
    ========================================================= */
-:root {
-  --bg: #ece9e3;
-  --bg-2: #e3dfd7;
-  --ink: #131313;
-  --muted: #6f6b64;
-  --line: rgba(19, 19, 19, .12);
-  --card: #fbfaf7;
-  --white: #fff;
-  --accent: #131313;
-  --sale: #b4442c;
-  --radius: 14px;
-  --header-h: 68px;
-  --font-display: 'Archivo', 'Arial Narrow', system-ui, sans-serif;
-  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --ease-out: cubic-bezier(.22, 1, .36, 1);
-}
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }

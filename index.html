@@ -5,10 +5,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SLOUCH — Straight Off The Rail</title>
-    <meta name="description" content="Egyptian cotton ribbed essentials hanging along a curved studio rail. Browse, hover to add to cart, or click to inspect in place.">
+    <meta name="description"
+        content="Egyptian cotton ribbed essentials hanging along a curved studio rail. Browse, hover to add to cart, or click to inspect in place.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/tokens.css">
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/hero.css">
 </head>
@@ -24,10 +28,17 @@
         </nav>
         <div class="header-actions">
             <button class="icon-btn" type="button" aria-label="Search">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+                    <circle cx="11" cy="11" r="7" />
+                    <path d="m20 20-3.5-3.5" />
+                </svg>
             </button>
             <button class="icon-btn cart-btn" type="button" aria-label="Open cart">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8Z" />
+                    <path d="M9 8V6.5a3 3 0 0 1 6 0V8" />
+                </svg>
                 <span class="cart-count is-empty">0</span>
             </button>
         </div>
@@ -38,36 +49,46 @@
         <section class="hero" id="hero" aria-labelledby="heroTitle">
             <span class="hero-word" aria-hidden="true">SLOUCH</span>
 
-            <div class="hero-top">
-                <span class="hero-eyebrow"><span class="live" aria-hidden="true"></span> Made in Egypt</span>
-                <span class="hero-hint">Click center piece for details · hover to Quick Add</span>
-            </div>
+
 
             <!-- Curved Rail descending directly from the Header + Inline Mini Single Product -->
             <div class="arc-wrap">
                 <button class="arc-nav arc-nav--prev" id="arcPrev" type="button" aria-label="Previous garment">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M15 18l-6-6 6-6" />
+                    </svg>
                 </button>
 
-                <div class="arc-stage" id="arcStage" role="region" aria-roledescription="carousel" aria-label="Garments hanging from curved rail" tabindex="0">
+                <div class="arc-stage" id="arcStage" role="region" aria-roledescription="carousel"
+                    aria-label="Garments hanging from curved rail" tabindex="0">
                     <!-- Curved brushed-steel rail anchored directly to the header -->
                     <svg class="arc-rail-svg" id="arcRailSvg" aria-hidden="true"></svg>
 
                     <!-- Hanging garments gliding smoothly along the curved arc -->
                     <ul class="arc-items" id="rail" aria-label="Products on the rail"></ul>
 
-                    <!-- Inline Mini Single-Product View (opens in-place inside the slider!) -->
+                    <!-- Inline Mini Single-Product Card (opens full-stage inside the slider!) -->
                     <aside class="mini-single" id="miniSingle" aria-hidden="true">
-                        <button type="button" class="mini-back" id="miniBack">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
-                            Back to rail
-                        </button>
+                        <div class="mini-top-bar">
+                            <button type="button" class="mini-back" id="miniBack">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M19 12H5M11 6l-6 6 6 6" />
+                                </svg>
+                                Back to rail
+                            </button>
+                            <a class="mini-full-link" id="miniFullLink" href="#">Full page <span aria-hidden="true">↗</span></a>
+                        </div>
                         <div class="mini-body" id="miniBody"></div>
                     </aside>
                 </div>
 
                 <button class="arc-nav arc-nav--next" id="arcNext" type="button" aria-label="Next garment">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M9 18l6-6-6-6" />
+                    </svg>
                 </button>
             </div>
 
@@ -75,7 +96,10 @@
             <div class="center-meta" id="centerMeta" aria-live="polite">
                 <button type="button" class="center-title" id="centerTitle">
                     <span class="center-title-text"></span>
-                    <svg class="center-title-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+                    <svg class="center-title-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M7 17L17 7M9 7h8v8" />
+                    </svg>
                 </button>
                 <div class="center-sub">
                     <span class="center-price" id="centerPrice"></span>
@@ -88,9 +112,11 @@
             <div class="hero-bottom">
                 <h1 id="heroTitle" class="hero-title">Straight off<br><em>the</em> rail.</h1>
                 <div class="hero-side">
-                    <p>Browse our Egyptian cotton ribbed collection along the rail. Click the center piece for details right here, or hover to pick your size.</p>
+                    <p>Browse our Egyptian cotton ribbed collection along the rail. Click the center piece for details
+                        right here, or hover to pick your size.</p>
                     <div class="hero-ctas">
-                        <a class="btn btn-primary" href="#collection">Shop all <span class="arrow" aria-hidden="true">→</span></a>
+                        <a class="btn btn-primary" href="#collection">Shop all <span class="arrow"
+                                aria-hidden="true">→</span></a>
                     </div>
                 </div>
             </div>
@@ -111,10 +137,14 @@
                     <h2 id="collectionTitle" class="collection-title">Shop Ribbed Tanks</h2>
                 </div>
                 <div class="filter-bar" role="tablist" aria-label="Filter by category">
-                    <button type="button" class="filter-pill is-active" role="tab" aria-selected="true" data-filter="all">All (7)</button>
-                    <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="classics">Classics</button>
-                    <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="pastels">Pastels</button>
-                    <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="earth">Earth Tones</button>
+                    <button type="button" class="filter-pill is-active" role="tab" aria-selected="true"
+                        data-filter="all">All (7)</button>
+                    <button type="button" class="filter-pill" role="tab" aria-selected="false"
+                        data-filter="classics">Classics</button>
+                    <button type="button" class="filter-pill" role="tab" aria-selected="false"
+                        data-filter="pastels">Pastels</button>
+                    <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="earth">Earth
+                        Tones</button>
                 </div>
             </div>
             <ul class="collection-grid" id="collectionGrid"></ul>
@@ -136,7 +166,10 @@
             <div class="drawer-head">
                 <h2 id="cartTitle">Your bag <span class="drawer-count"></span></h2>
                 <button class="icon-btn drawer-close" type="button" data-close aria-label="Close cart">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                        stroke-linecap="round">
+                        <path d="M6 6l12 12M18 6 6 18" />
+                    </svg>
                 </button>
             </div>
             <div class="drawer-body">
@@ -153,7 +186,8 @@
                     <div class="ship-bar"><span></span></div>
                 </div>
                 <div class="subtotal-row"><span>Subtotal</span><span class="cart-subtotal"></span></div>
-                <button class="btn btn-primary checkout-btn" type="button">Checkout <span class="arrow" aria-hidden="true">→</span></button>
+                <button class="btn btn-primary checkout-btn" type="button">Checkout <span class="arrow"
+                        aria-hidden="true">→</span></button>
                 <p class="drawer-note">Shipping &amp; taxes calculated at checkout.</p>
             </div>
         </div>
