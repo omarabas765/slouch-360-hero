@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SLOUCH — Straight Off The Rail</title>
-    <meta name="description" content="Egyptian cotton ribbed essentials hanging straight off the rail. Pick your variation and add to cart in two clicks.">
+    <meta name="description" content="Egyptian cotton ribbed essentials hanging along a curved studio rail. Browse, hover to add to cart, pick your size.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -34,41 +34,59 @@
     </header>
 
     <main>
-        <!-- ================= HORIZONTAL FULL-WIDTH RAIL HERO ================= -->
+        <!-- ================= CURVED ARC RAIL HERO ================= -->
         <section class="hero" aria-labelledby="heroTitle">
             <span class="hero-word" aria-hidden="true">SLOUCH</span>
 
             <div class="hero-top">
                 <span class="hero-eyebrow"><span class="live" aria-hidden="true"></span> Made in Egypt — Ribbed Collection</span>
-                <span class="hero-hint">Hover the rail · tap <strong>Add to cart</strong> to pick your size</span>
+                <span class="hero-hint">Drag or use arrows · hover center piece to Add to cart</span>
             </div>
 
-            <div class="rail-area">
-                <span class="rail-end rail-end--l" aria-hidden="true"></span>
-                <span class="rail-end rail-end--r" aria-hidden="true"></span>
-                <div class="rail-scroller" id="railScroller">
-                    <div class="rail-inner">
-                        <div class="rail-bar" aria-hidden="true"></div>
-                        <ul class="rail" id="rail" aria-label="Products hanging on the rail"></ul>
-                    </div>
+            <!-- Full-width Curved Arc Rail Stage -->
+            <div class="arc-wrap">
+                <button class="arc-nav arc-nav--prev" id="arcPrev" type="button" aria-label="Previous garment">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+                </button>
+
+                <div class="arc-stage" id="arcStage" role="region" aria-roledescription="carousel" aria-label="Garments hanging on curved rail" tabindex="0">
+                    <!-- Full-width curved brushed-steel rail + ceiling suspension rods -->
+                    <svg class="arc-rail-svg" id="arcRailSvg" aria-hidden="true"></svg>
+
+                    <!-- Hanging garments moving smoothly along the curved arc -->
+                    <ul class="arc-items" id="rail" aria-label="Products on the rail"></ul>
+                </div>
+
+                <button class="arc-nav arc-nav--next" id="arcNext" type="button" aria-label="Next garment">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+                </button>
+            </div>
+
+            <!-- Subtle Center Product Title + Progress -->
+            <div class="center-meta" id="centerMeta" aria-live="polite">
+                <a class="center-title" id="centerTitle" href="#">
+                    <span class="center-title-text"></span>
+                    <svg class="center-title-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+                </a>
+                <div class="center-sub">
+                    <span class="center-price" id="centerPrice"></span>
+                    <span class="center-sep" aria-hidden="true">·</span>
+                    <span class="center-count" id="centerCount">01 / 07</span>
+                    <div class="center-pips" id="centerPips" role="tablist" aria-label="Select garment"></div>
                 </div>
             </div>
-            <p class="swipe-hint" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 12h16M15 7l5 5-5 5M9 7l-5 5 5 5"/></svg>
-                Swipe along the rail
-            </p>
 
             <div class="hero-bottom">
                 <h1 id="heroTitle" class="hero-title">Straight off<br><em>the</em> rail.</h1>
                 <div class="hero-side">
-                    <p>Signature Egyptian cotton ribbed tanks, hanging straight off the rail. Click any title for full details, or tap Add to cart to choose your variation right here.</p>
+                    <p>Browse our Egyptian cotton ribbed collection along the rail. Hover the center piece to pick your size and add to cart in one click.</p>
                     <div class="hero-ctas">
                         <a class="btn btn-primary" href="#collection">Shop all <span class="arrow" aria-hidden="true">→</span></a>
                     </div>
                 </div>
             </div>
 
-            <!-- Quick add variations popover (filled by js/hero.js) -->
+            <!-- Quick add variations sheet (used by Collection Grid below) -->
             <div class="qa" id="quickAdd" role="dialog" aria-labelledby="qaTitle" hidden>
                 <button class="qa-close" type="button" aria-label="Close">×</button>
                 <div class="qa-body"></div>
@@ -137,7 +155,6 @@
     <script src="js/data.js"></script>
     <script src="js/garments.js"></script>
     <script src="js/cart.js"></script>
-    <script src="js/swing.js"></script>
     <script src="js/picker.js"></script>
     <script src="js/hero.js"></script>
 </body>

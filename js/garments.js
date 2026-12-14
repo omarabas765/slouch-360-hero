@@ -376,17 +376,15 @@
     '</svg>';
   }
 
-  // Tailored brushed-steel tank hanger SVG layered behind the native HD <img> cutout
-  // Hook sits at exact (162, 16) = (54%, 4%) in 300x400 coordinate space
+  // Clean minimalist brushed-silver boutique hook (matching the sleek rail look)
+  // Hook tip sits at exact (150, 16) = (50%, 4%) in 300x400 coordinate space
   var TANK_HANGER_SVG =
     '<svg class="hd-hanger-svg" viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">' +
-      '<path d="M150 53 C130 53 114 63 99 66 L77 69 Q72 70 73 74 Q74 77 80 77 L106 72 C122 69 136 62 150 62 C164 62 178 69 194 72 L220 77 Q226 77 227 74 Q228 70 223 69 L201 66 C186 63 170 53 150 53 Z" fill="#000" fill-opacity=".12" transform="translate(0 3)" filter="url(#gSoft2)"/>' +
-      '<path d="M150 53 C130 53 114 63 99 66 L77 69 Q72 70 73 74 Q74 77 80 77 L106 72 C122 69 136 62 150 62 C164 62 178 69 194 72 L220 77 Q226 77 227 74 Q228 70 223 69 L201 66 C186 63 170 53 150 53 Z" fill="url(#gMetal)" stroke="#000" stroke-opacity=".18" stroke-width=".7"/>' +
-      '<path d="M77 70 L99 67 C114 64 130 54.5 150 54.5 C170 54.5 186 64 201 67 L223 70" fill="none" stroke="#fff" stroke-opacity=".78" stroke-width="1.2" stroke-linecap="round"/>' +
-      '<rect x="74" y="69" width="10" height="7" rx="3" fill="#2a2a2c" fill-opacity=".85" transform="rotate(-10 79 72)"/>' +
-      '<rect x="216" y="69" width="10" height="7" rx="3" fill="#2a2a2c" fill-opacity=".85" transform="rotate(10 221 72)"/>' +
-      '<path d="M150 53 L150 28 C150 9 174 7 174 23 C174 31 169 35 163 34" fill="none" stroke="url(#gMetal)" stroke-width="3.6" stroke-linecap="round"/>' +
-      '<rect x="145.5" y="45" width="9" height="10" rx="2.5" fill="url(#gMetal)" stroke="#000" stroke-opacity=".22" stroke-width=".6"/>' +
+      // Subtle inner contoured shoulder bar hidden cleanly behind the straps (no protruding tips)
+      '<path d="M150 56 C130 56 112 64 95 68 L84 70 Q81 71 82 74 Q83 76 87 76 L112 71 C126 68 138 63 150 63 C162 63 174 68 188 71 L213 76 Q217 76 218 74 Q219 71 216 70 L205 68 C188 64 170 56 150 56 Z" fill="url(#gMetal)" stroke="#000" stroke-opacity=".14" stroke-width=".6"/>' +
+      // Clean thin vertical silver hook rising straight to the curved rail
+      '<path d="M150 58 L150 28 C150 11 171 9 171 23 C171 30 166 34 161 33" fill="none" stroke="url(#gMetal)" stroke-width="3.6" stroke-linecap="round"/>' +
+      '<rect x="146.5" y="48" width="7" height="10" rx="2" fill="url(#gMetal)" stroke="#000" stroke-opacity=".18" stroke-width=".5"/>' +
     '</svg>';
 
   function renderProduct(product, colorObj, opts) {
