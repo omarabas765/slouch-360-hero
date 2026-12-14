@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SLOUCH — Straight Off The Rail</title>
-    <meta name="description" content="Egyptian cotton ribbed essentials hanging along a curved studio rail. Browse, hover to add to cart, pick your size.">
+    <meta name="description" content="Egyptian cotton ribbed essentials hanging along a curved studio rail. Browse, hover to add to cart, or click to inspect in place.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -34,27 +34,36 @@
     </header>
 
     <main>
-        <!-- ================= CURVED ARC RAIL HERO ================= -->
-        <section class="hero" aria-labelledby="heroTitle">
+        <!-- ================= CURVED HEADER-DROPPED RAIL HERO ================= -->
+        <section class="hero" id="hero" aria-labelledby="heroTitle">
             <span class="hero-word" aria-hidden="true">SLOUCH</span>
 
             <div class="hero-top">
-                <span class="hero-eyebrow"><span class="live" aria-hidden="true"></span> Made in Egypt — Ribbed Collection</span>
-                <span class="hero-hint">Drag or use arrows · hover center piece to Add to cart</span>
+                <span class="hero-eyebrow"><span class="live" aria-hidden="true"></span> Made in Egypt</span>
+                <span class="hero-hint">Click center piece for details · hover to Quick Add</span>
             </div>
 
-            <!-- Full-width Curved Arc Rail Stage -->
+            <!-- Curved Rail descending directly from the Header + Inline Mini Single Product -->
             <div class="arc-wrap">
                 <button class="arc-nav arc-nav--prev" id="arcPrev" type="button" aria-label="Previous garment">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
                 </button>
 
-                <div class="arc-stage" id="arcStage" role="region" aria-roledescription="carousel" aria-label="Garments hanging on curved rail" tabindex="0">
-                    <!-- Full-width curved brushed-steel rail + ceiling suspension rods -->
+                <div class="arc-stage" id="arcStage" role="region" aria-roledescription="carousel" aria-label="Garments hanging from curved rail" tabindex="0">
+                    <!-- Curved brushed-steel rail anchored directly to the header -->
                     <svg class="arc-rail-svg" id="arcRailSvg" aria-hidden="true"></svg>
 
-                    <!-- Hanging garments moving smoothly along the curved arc -->
+                    <!-- Hanging garments gliding smoothly along the curved arc -->
                     <ul class="arc-items" id="rail" aria-label="Products on the rail"></ul>
+
+                    <!-- Inline Mini Single-Product View (opens in-place inside the slider!) -->
+                    <aside class="mini-single" id="miniSingle" aria-hidden="true">
+                        <button type="button" class="mini-back" id="miniBack">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+                            Back to rail
+                        </button>
+                        <div class="mini-body" id="miniBody"></div>
+                    </aside>
                 </div>
 
                 <button class="arc-nav arc-nav--next" id="arcNext" type="button" aria-label="Next garment">
@@ -62,12 +71,12 @@
                 </button>
             </div>
 
-            <!-- Subtle Center Product Title + Progress -->
+            <!-- Subtle Center Product Title + Progress (hidden while Mini Single is open) -->
             <div class="center-meta" id="centerMeta" aria-live="polite">
-                <a class="center-title" id="centerTitle" href="#">
+                <button type="button" class="center-title" id="centerTitle">
                     <span class="center-title-text"></span>
                     <svg class="center-title-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
-                </a>
+                </button>
                 <div class="center-sub">
                     <span class="center-price" id="centerPrice"></span>
                     <span class="center-sep" aria-hidden="true">·</span>
@@ -79,7 +88,7 @@
             <div class="hero-bottom">
                 <h1 id="heroTitle" class="hero-title">Straight off<br><em>the</em> rail.</h1>
                 <div class="hero-side">
-                    <p>Browse our Egyptian cotton ribbed collection along the rail. Hover the center piece to pick your size and add to cart in one click.</p>
+                    <p>Browse our Egyptian cotton ribbed collection along the rail. Click the center piece for details right here, or hover to pick your size.</p>
                     <div class="hero-ctas">
                         <a class="btn btn-primary" href="#collection">Shop all <span class="arrow" aria-hidden="true">→</span></a>
                     </div>

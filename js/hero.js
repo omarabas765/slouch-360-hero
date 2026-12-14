@@ -1,28 +1,32 @@
 /* =========================================================
-   Hero: Full-width Curved Arc Clothing Rail Carousel
-   - Single curved brushed-steel rail dipping smoothly in center
-   - Center garment is largest & HD sharp; side garments curve
-     upward & scale down symmetrically along the arc
-   - Interactive drag/swipe, arrows, keyboard & click-to-center
-   - Hover center garment -> Add to cart button appears ->
-     click Add to cart -> inline Size Picker expands -> 1-click add
+   Hero: Curved Rail Descending Directly From Header
+   - Rail starts flush at the header bottom and curves down into center
+   - Smooth, rock-steady gliding (zero wobble/sway when browsing)
+   - Center item scales up; hover shows Add to cart -> instant sizes
+   - Clicking center garment or its title opens an inline Mini Single
+     Product view inside the same slider with a Back button
    ========================================================= */
 (function () {
   var esc = function (s) { return CartUI.esc(s); };
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var mqMobile = window.matchMedia('(max-width: 860px)');
 
   var N = PRODUCTS.length;
-  var stage, rail, arcRailSvg;
+  var hero, stage, rail, arcRailSvg;
   var centerMeta, centerTitle, centerTitleText, centerPrice, centerCount, centerPips;
+  var miniSingle, miniBody, miniBack;
   var qa, qaBackdrop;
 
   var items = [];
   var activeIdx = 0;
 
+  // Detail (Mini Single) mode state: 0 = rail carousel, 1 = inline mini single open
+  var detailMode = false;
+  var detailProgress = 0;
+
   // Continuous carousel position (in item units; 0 = item 0 in center)
   var pos = 0;
   var targetPos = 0;
-  var vel = 0;
   var isDragging = false;
   var hasMoved = false;
   var dragStartX = 0;
@@ -31,12 +35,11 @@
   var dragVel = 0;
   var pointerId = null;
 
-  // Curved rail geometry (updated on resize)
-  var geo = { w: 1440, h: 460, yEdge: 28, drop: 58, spacing: 220, itemW: 230, itemH: 306 };
+  // Curved rail geometry anchored flush to the header (y = 0 at left & right header mounts)
+  var geo = { w: 1440, h: 500, xStart: 90, xEnd: 1350, drop: 112, spacing: 205, itemW: 230, itemH: 306 };
 
   function mod(n, m) { return ((n % m) + m) % m; }
 
-  // Signed shortest offset on a ring of length N in (-N/2, N/2]
   function wrapOffset(i, centerPos) {
     var d = (i - centerPos) % N;
     if (d > N / 2) d -= N;
@@ -44,10 +47,11 @@
     return d;
   }
 
-  // Exact y on the curved quadratic Bézier rail at normalized x u in [0, 1]
-  function railY(u) {
-    var clamped = Math.max(-0.2, Math.min(1.2, u));
-    return geo.yEdge + 4 * geo.drop * clamped * (1 - clamped);
+  // Exact y on the header-anchored quadratic Bézier arc from (xStart, 0) to (xEnd, 0) with midpoint y = drop
+  function railY(x) {
+    var span = geo.xEnd - geo.xStart;
+    var t = Math.max(0, Math.min(1, (x - geo.xStart) / span));
+    return 4 * geo.drop * t * (1 - t);
   }
 
   /* ---------------- Build DOM ---------------- */
@@ -56,27 +60,25 @@
       var col = p.colors[0];
       var soldList = (p.soldOut && p.soldOut[col.name]) || [];
       return '<li class="arc-item" data-index="' + i + '" data-id="' + p.id + '">' +
-        '<div class="arc-item-sway">' +
-          '<div class="arc-garment">' +
-            Garment.renderProduct(p, col) +
-            (p.badge ? '<span class="hang-tag" aria-hidden="true"><span>' + esc(p.badge) + '</span></span>' : '') +
-            '<div class="quick-overlay">' +
-              '<button type="button" class="hover-add-btn" data-act="open-sizes">' +
-                '<span class="hover-add-plus" aria-hidden="true">+</span> Add to cart' +
-              '</button>' +
-              '<div class="inline-sizes" role="group" aria-label="Choose size for ' + esc(p.name) + '">' +
-                '<div class="inline-sizes-head">' +
-                  '<span>Select size</span>' +
-                  '<button type="button" class="inline-sizes-close" data-act="close-sizes" aria-label="Close">×</button>' +
-                '</div>' +
-                '<div class="inline-sizes-row">' +
-                  p.sizes.map(function (sz) {
-                    var so = soldList.indexOf(sz) !== -1;
-                    return '<button type="button" class="inline-size-btn' + (so ? ' is-soldout' : '') + '" ' +
-                           'data-act="pick-size" data-size="' + esc(sz) + '"' + (so ? ' disabled' : '') + '>' +
-                           esc(sz) + '</button>';
-                  }).join('') +
-                '</div>' +
+        '<div class="arc-garment">' +
+          '<div class="arc-garment-media">' + Garment.renderProduct(p, col) + '</div>' +
+          (p.badge ? '<span class="hang-tag" aria-hidden="true"><span>' + esc(p.badge) + '</span></span>' : '') +
+          '<div class="quick-overlay">' +
+            '<button type="button" class="hover-add-btn" data-act="open-sizes">' +
+              '<span class="hover-add-plus" aria-hidden="true">+</span> Add to cart' +
+            '</button>' +
+            '<div class="inline-sizes" role="group" aria-label="Choose size for ' + esc(p.name) + '">' +
+              '<div class="inline-sizes-head">' +
+                '<span>Select size</span>' +
+                '<button type="button" class="inline-sizes-close" data-act="close-sizes" aria-label="Close">×</button>' +
+              '</div>' +
+              '<div class="inline-sizes-row">' +
+                p.sizes.map(function (sz) {
+                  var so = soldList.indexOf(sz) !== -1;
+                  return '<button type="button" class="inline-size-btn' + (so ? ' is-soldout' : '') + '" ' +
+                         'data-act="pick-size" data-size="' + esc(sz) + '"' + (so ? ' disabled' : '') + '>' +
+                         esc(sz) + '</button>';
+                }).join('') +
               '</div>' +
             '</div>' +
           '</div>' +
@@ -91,9 +93,7 @@
         product: p,
         color: p.colors[0].name,
         li: li,
-        swayEl: li.querySelector('.arc-item-sway'),
-        swayA: 0,
-        swayV: 0
+        mediaEl: li.querySelector('.arc-garment-media')
       };
     });
 
@@ -103,27 +103,24 @@
     }).join('');
   }
 
-  /* ---------------- Measure & Draw Full-Width Curved Rail ---------------- */
+  /* ---------------- Measure & Draw Header-Anchored Curved Rail ---------------- */
   function measureAndDrawRail() {
     var w = stage.clientWidth || window.innerWidth || 1440;
-    var h = stage.clientHeight || 460;
+    var h = stage.clientHeight || 500;
     var sample = items[0] ? items[0].li : null;
     var itemW = sample ? sample.offsetWidth : 220;
     var itemH = itemW * (4 / 3);
 
-    var yEdge = w < 760 ? 20 : 22;
-    var drop = w < 760 ? 34 : Math.min(72, Math.max(46, w * 0.048));
-    var spacing = w < 760 ? Math.max(155, w * 0.44) : Math.max(185, Math.min(255, w / 6.0));
+    // Rail starts directly from the header bottom at inset margins and curves gracefully downward
+    var inset = w < 760 ? 12 : Math.max(48, w * 0.055);
+    var xStart = inset;
+    var xEnd = w - inset;
+    var drop = w < 760 ? 64 : Math.min(118, Math.max(82, h * 0.21));
+    var spacing = w < 760 ? Math.max(150, w * 0.42) : Math.max(175, Math.min(238, (xEnd - xStart) / 6.2));
 
-    geo = { w: w, h: h, yEdge: yEdge, drop: drop, spacing: spacing, itemW: itemW, itemH: itemH };
+    geo = { w: w, h: h, xStart: xStart, xEnd: xEnd, drop: drop, spacing: spacing, itemW: itemW, itemH: itemH };
 
-    // Control point for quadratic Bézier so midpoint (u=0.5) is exactly yEdge + drop
-    var ctrlY = yEdge + drop * 2;
-    var rodLx = w * 0.20;
-    var rodRx = w * 0.80;
-    var rodLy = railY(0.20);
-    var rodRy = railY(0.80);
-
+    var ctrlY = drop * 2;
     arcRailSvg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
     arcRailSvg.innerHTML =
       '<defs>' +
@@ -133,25 +130,17 @@
           '<stop offset="64%" stop-color="#878787"/>' +
           '<stop offset="100%" stop-color="#a8a8a8"/>' +
         '</linearGradient>' +
-        '<linearGradient id="arcRod" x1="0" x2="1" y1="0" y2="0">' +
-          '<stop offset="0%" stop-color="#767676"/>' +
-          '<stop offset="42%" stop-color="#f5f5f5"/>' +
-          '<stop offset="75%" stop-color="#9a9a9a"/>' +
-          '<stop offset="100%" stop-color="#696969"/>' +
-        '</linearGradient>' +
-        '<filter id="arcShadow" x="-5%" y="-40%" width="110%" height="220%">' +
-          '<feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#1e1810" flood-opacity=".14"/>' +
+        '<filter id="arcShadow" x="-5%" y="-20%" width="110%" height="180%">' +
+          '<feDropShadow dx="0" dy="6" stdDeviation="4.5" flood-color="#1e1810" flood-opacity=".14"/>' +
         '</filter>' +
       '</defs>' +
-      // Two sleek vertical ceiling suspension rods
-      '<rect x="' + (rodLx - 3).toFixed(1) + '" y="-900" width="6" height="' + (rodLy + 902).toFixed(1) + '" fill="url(#arcRod)"/>' +
-      '<rect x="' + (rodRx - 3).toFixed(1) + '" y="-900" width="6" height="' + (rodRy + 902).toFixed(1) + '" fill="url(#arcRod)"/>' +
-      '<rect x="' + (rodLx - 6.5).toFixed(1) + '" y="' + (rodLy - 5).toFixed(1) + '" width="13" height="10" rx="2.5" fill="url(#arcRod)" stroke="rgba(0,0,0,.18)" stroke-width=".7"/>' +
-      '<rect x="' + (rodRx - 6.5).toFixed(1) + '" y="' + (rodRy - 5).toFixed(1) + '" width="13" height="10" rx="2.5" fill="url(#arcRod)" stroke="rgba(0,0,0,.18)" stroke-width=".7"/>' +
-      // Full-width curved brushed-steel rail
-      '<path d="M -8 ' + yEdge.toFixed(1) + ' Q ' + (w / 2).toFixed(1) + ' ' + ctrlY.toFixed(1) + ' ' + (w + 8).toFixed(1) + ' ' + yEdge.toFixed(1) + '" ' +
+      // Clean brushed-steel header anchor brackets (flush with header bottom)
+      '<rect x="' + (xStart - 10).toFixed(1) + '" y="-2" width="20" height="9" rx="3" fill="url(#arcMetal)" stroke="rgba(0,0,0,.18)" stroke-width=".7"/>' +
+      '<rect x="' + (xEnd - 10).toFixed(1) + '" y="-2" width="20" height="9" rx="3" fill="url(#arcMetal)" stroke="rgba(0,0,0,.18)" stroke-width=".7"/>' +
+      // Curved brushed-steel rail descending directly from the header
+      '<path d="M ' + xStart.toFixed(1) + ' 0 Q ' + (w / 2).toFixed(1) + ' ' + ctrlY.toFixed(1) + ' ' + xEnd.toFixed(1) + ' 0" ' +
             'fill="none" stroke="url(#arcMetal)" stroke-width="9" stroke-linecap="round" filter="url(#arcShadow)"/>' +
-      '<path d="M -8 ' + (yEdge - 1.6).toFixed(1) + ' Q ' + (w / 2).toFixed(1) + ' ' + (ctrlY - 1.6).toFixed(1) + ' ' + (w + 8).toFixed(1) + ' ' + (yEdge - 1.6).toFixed(1) + '" ' +
+      '<path d="M ' + xStart.toFixed(1) + ' -1.5 Q ' + (w / 2).toFixed(1) + ' ' + (ctrlY - 1.5).toFixed(1) + ' ' + xEnd.toFixed(1) + ' -1.5" ' +
             'fill="none" stroke="rgba(255,255,255,.72)" stroke-width="1.5" stroke-linecap="round"/>';
   }
 
@@ -159,10 +148,8 @@
   function syncCenterMeta(animate) {
     var item = items[activeIdx];
     var p = item.product;
-    var href = productUrl(p, item.color);
 
     var apply = function () {
-      centerTitle.href = href;
       centerTitleText.textContent = p.name;
       centerPrice.textContent = money(p.price);
       centerCount.textContent = String(activeIdx + 1).padStart(2, '0') + ' / ' + String(N).padStart(2, '0');
@@ -189,80 +176,144 @@
   }
 
   function goToIndex(idx) {
+    if (detailMode) return;
     closeAllSizePickers();
     var diff = wrapOffset(idx, pos);
     targetPos = pos + diff;
   }
 
   function stepBy(dir) {
+    if (detailMode) return;
     closeAllSizePickers();
     targetPos = Math.round(targetPos) + dir;
   }
 
-  /* ---------------- Smooth 60fps Curved Rail Animation Loop ---------------- */
-  function tick() {
-    var prevPos = pos;
+  /* ---------------- Inline Mini Single-Product View ---------------- */
+  function openMiniSingle(item) {
+    if (detailMode) return;
+    closeAllSizePickers();
+    detailMode = true;
+    hero.classList.add('is-detail');
+    miniSingle.setAttribute('aria-hidden', 'false');
 
-    if (!isDragging) {
+    var p = item.product;
+    var picker = Picker.create(p, {
+      color: item.color,
+      compact: true,
+      onColorChange: function (col) {
+        item.color = col.name;
+        item.mediaEl.innerHTML = Garment.renderProduct(p, col);
+        var fullLink = miniBody.querySelector('.mini-full-link');
+        if (fullLink) fullLink.href = productUrl(p, col.name);
+      },
+      onAdd: function (r) {
+        CartUI.toast(
+          '<span class="toast-dot" style="background:' + r.color.hex + '"></span>' +
+          '<span><strong>' + esc(r.product.name) + '</strong> added<br><small>' + esc(r.color.name) + ' / ' + esc(r.size) +
+          (r.qty > 1 ? ' × ' + r.qty : '') + '</small></span>' +
+          '<button type="button" class="toast-link" data-open-cart>View cart</button>'
+        );
+      }
+    });
+
+    miniBody.innerHTML =
+      (p.badge ? '<span class="mini-badge">' + esc(p.badge) + '</span>' : '') +
+      '<h2 class="mini-title">' + esc(p.name) + '</h2>' +
+      '<div class="mini-price">' + money(p.price) + '</div>' +
+      '<p class="mini-desc">' + esc(p.description) + '</p>';
+    miniBody.appendChild(picker.el);
+
+    var ul = document.createElement('ul');
+    ul.className = 'mini-specs';
+    ul.innerHTML = p.details.map(function (d) { return '<li>' + esc(d) + '</li>'; }).join('');
+    miniBody.appendChild(ul);
+
+    var link = document.createElement('a');
+    link.className = 'mini-full-link';
+    link.href = productUrl(p, item.color);
+    link.innerHTML = 'Open full product page <span aria-hidden="true">↗</span>';
+    miniBody.appendChild(link);
+
+    setTimeout(function () { miniBack.focus(); }, 80);
+  }
+
+  function closeMiniSingle() {
+    if (!detailMode) return;
+    detailMode = false;
+    hero.classList.remove('is-detail');
+    miniSingle.setAttribute('aria-hidden', 'true');
+  }
+
+  /* ---------------- Smooth 60fps Curved Rail Loop (ZERO Wobble/Sway) ---------------- */
+  function tick() {
+    if (!isDragging && !detailMode) {
       var diff = targetPos - pos;
       if (Math.abs(diff) > 0.0005) {
-        pos += diff * (reduceMotion ? 0.45 : 0.125);
+        pos += diff * (reduceMotion ? 0.45 : 0.13);
       } else {
         pos = targetPos;
       }
     }
 
-    vel = pos - prevPos;
+    // Smoothly interpolate detail mode progress (0 = rail, 1 = mini single split-view)
+    var targetDetail = detailMode ? 1 : 0;
+    var dDiff = targetDetail - detailProgress;
+    if (Math.abs(dDiff) > 0.001) {
+      detailProgress += dDiff * (reduceMotion ? 0.5 : 0.14);
+    } else {
+      detailProgress = targetDetail;
+    }
 
     var nearest = mod(Math.round(pos), N);
-    if (nearest !== activeIdx) {
+    if (nearest !== activeIdx && !detailMode) {
       closeAllSizePickers();
       activeIdx = nearest;
       syncCenterMeta(true);
     }
 
     var cx = geo.w / 2;
+    var mobile = mqMobile.matches;
 
     for (var i = 0; i < N; i++) {
       var it = items[i];
       var offset = wrapOffset(i, pos);
       var dist = Math.abs(offset);
 
-      // Slightly compress outer spacing so all 7 curve gracefully across desktop width
       var sign = offset < 0 ? -1 : 1;
-      var easedOffset = sign * (dist - 0.045 * dist * dist);
+      var easedOffset = sign * (dist - 0.04 * dist * dist);
       var hx = cx + easedOffset * geo.spacing;
-      var u = hx / geo.w;
-      var hy = railY(u);
-
-      // Center garment is largest (1.18), smoothly scaling down outward along the curved rail
+      var hy = railY(hx);
       var scale = 0.54 + 0.64 * Math.exp(-dist * dist * 0.36);
 
-      // Align hook tip (54%, 4%) directly onto (hx, hy) on the curved steel bar
-      var tx = hx - geo.itemW * 0.54;
-      var ty = hy - geo.itemH * 0.04;
-
-      var zIndex = Math.round(100 - dist * 20);
-      // Keep garments crisp & visible; only fade softly at extreme wrap edges
+      var isCenter = (i === activeIdx && dist < 0.35);
       var opacity = dist > 2.85 ? Math.max(0, 1 - (dist - 2.85) / 0.55) : 1;
 
-      var isCenter = (i === activeIdx && dist < 0.35);
+      // In Mini Single mode: active garment glides cleanly to left spotlight, others fade out
+      if (detailProgress > 0.001) {
+        if (i === activeIdx) {
+          var focusX = mobile ? cx : geo.w * 0.28;
+          var focusY = mobile ? geo.drop * 0.6 : railY(focusX);
+          var focusScale = mobile ? 1.02 : 1.32;
+          hx = hx + (focusX - hx) * detailProgress;
+          hy = hy + (focusY - hy) * detailProgress;
+          scale = scale + (focusScale - scale) * detailProgress;
+          opacity = 1;
+        } else {
+          opacity = opacity * (1 - detailProgress);
+          hx += sign * 70 * detailProgress;
+        }
+      }
+
+      var tx = hx - geo.itemW * 0.54;
+      var ty = hy - geo.itemH * 0.04;
+      var zIndex = i === activeIdx ? 110 : Math.round(90 - dist * 18);
+
       it.li.classList.toggle('is-center', isCenter);
       it.li.style.zIndex = zIndex;
       it.li.style.opacity = opacity.toFixed(3);
+      it.li.style.pointerEvents = opacity < 0.15 ? 'none' : 'auto';
       it.li.style.transform =
         'translate3d(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px,0) scale(' + scale.toFixed(3) + ')';
-
-      // Subtle physical pendulum sway when sliding along the curved rail
-      if (!reduceMotion) {
-        it.swayV += vel * 16;
-        it.swayV += -0.02 * it.swayA - 0.06 * it.swayV;
-        it.swayA = Math.max(-11, Math.min(11, it.swayA + it.swayV));
-        if (Math.abs(it.swayA) < 0.01 && Math.abs(it.swayV) < 0.01) {
-          it.swayA = 0; it.swayV = 0;
-        }
-        it.swayEl.style.transform = 'rotate(' + it.swayA.toFixed(2) + 'deg)';
-      }
     }
 
     requestAnimationFrame(tick);
@@ -270,7 +321,7 @@
 
   /* ---------------- Interactions ---------------- */
   function bindStage() {
-    // Handle inline hover Add-to-cart & instant size selection clicks
+    // Inline hover Add-to-cart & instant size selection clicks
     rail.addEventListener('click', function (e) {
       var btn = e.target.closest('[data-act]');
       if (!btn) return;
@@ -289,7 +340,6 @@
         var col = getColor(item.product, item.color);
         Cart.add({ id: item.product.id, color: col.name, size: size, qty: 1 });
         CartUI.fly(btn, col.hex);
-        if (!reduceMotion) item.swayV += 1.5;
         btn.classList.add('is-added');
         var prevTxt = btn.textContent;
         btn.textContent = '✓';
@@ -308,7 +358,7 @@
 
     // Pointer drag / swipe along the curved rail
     stage.addEventListener('pointerdown', function (e) {
-      if (e.button !== 0 || e.target.closest('.quick-overlay')) return;
+      if (detailMode || e.button !== 0 || e.target.closest('.quick-overlay') || e.target.closest('.mini-single')) return;
       isDragging = true;
       hasMoved = false;
       pointerId = e.pointerId;
@@ -350,11 +400,9 @@
         if (li) {
           var idx = parseInt(li.dataset.index, 10);
           if (idx === activeIdx) {
-            // Clicking center garment navigates to its product page
-            var item = items[idx];
-            window.location.href = productUrl(item.product, item.color);
+            // Open inline Mini Single Product right inside the slider!
+            openMiniSingle(items[idx]);
           } else {
-            // Clicking any side garment smoothly slides it into the center & scales it up!
             goToIndex(idx);
           }
         }
@@ -364,20 +412,30 @@
     stage.addEventListener('pointerup', endDrag);
     stage.addEventListener('pointercancel', endDrag);
 
-    // Close inline size picker if clicking outside
+    // Clicking the center product title also opens Mini Single Product inside the slider
+    centerTitle.addEventListener('click', function () {
+      openMiniSingle(items[activeIdx]);
+    });
+
+    miniBack.addEventListener('click', closeMiniSingle);
+
     document.addEventListener('pointerdown', function (e) {
       if (!e.target.closest('.quick-overlay')) closeAllSizePickers();
     });
 
-    // Arrows & keyboard
     document.getElementById('arcPrev').addEventListener('click', function () { stepBy(-1); });
     document.getElementById('arcNext').addEventListener('click', function () { stepBy(1); });
 
     document.addEventListener('keydown', function (e) {
       if (document.getElementById('cartDrawer').classList.contains('is-open')) return;
+      if (e.key === 'Escape') {
+        if (detailMode) closeMiniSingle();
+        else closeAllSizePickers();
+        return;
+      }
+      if (detailMode) return;
       if (e.key === 'ArrowLeft') { e.preventDefault(); stepBy(-1); }
       if (e.key === 'ArrowRight') { e.preventDefault(); stepBy(1); }
-      if (e.key === 'Escape') closeAllSizePickers();
     });
 
     centerPips.addEventListener('click', function (e) {
@@ -529,6 +587,7 @@
   }
 
   function init() {
+    hero = document.getElementById('hero');
     stage = document.getElementById('arcStage');
     rail = document.getElementById('rail');
     arcRailSvg = document.getElementById('arcRailSvg');
@@ -538,6 +597,9 @@
     centerPrice = document.getElementById('centerPrice');
     centerCount = document.getElementById('centerCount');
     centerPips = document.getElementById('centerPips');
+    miniSingle = document.getElementById('miniSingle');
+    miniBody = document.getElementById('miniBody');
+    miniBack = document.getElementById('miniBack');
     qa = document.getElementById('quickAdd');
     qaBackdrop = document.getElementById('qaBackdrop');
 
@@ -547,12 +609,6 @@
     renderCollection();
     bindStage();
     bindCollection();
-
-    if (!reduceMotion) {
-      items.forEach(function (it, idx) {
-        it.swayV = (idx % 2 === 0 ? 1 : -1) * 0.4;
-      });
-    }
 
     requestAnimationFrame(tick);
   }
