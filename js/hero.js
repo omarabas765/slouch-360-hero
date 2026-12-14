@@ -14,7 +14,7 @@
   var N = PRODUCTS.length;
   var hero, stage, rail, arcRailSvg;
   var centerMeta, centerTitle, centerTitleText, centerPrice, centerCount, centerPips;
-  var miniSingle, miniBody, miniBack, miniFullLink;
+  var miniSingle, miniGallery, miniBody, miniBack, miniFullLink;
   var qa, qaBackdrop;
 
   var items = [];
@@ -188,7 +188,14 @@
     targetPos = Math.round(targetPos) + dir;
   }
 
-  /* ---------------- Inline Enlarged Mini Single-Product Card ---------------- */
+  /* ---------------- Inline 2-Column Mini Single-Product Gallery Card ---------------- */
+  function renderMiniGallery(product, col) {
+    var src = col.gallery || col.image;
+    miniGallery.innerHTML =
+      (product.badge ? '<span class="mini-gallery-badge">' + esc(product.badge) + '</span>' : '') +
+      '<img class="mini-gallery-img" src="' + src + '" alt="' + esc(product.name + ' - ' + col.name) + '" draggable="false">';
+  }
+
   function openMiniSingle(item) {
     if (detailMode) return;
     closeAllSizePickers();
@@ -197,7 +204,9 @@
     miniSingle.setAttribute('aria-hidden', 'false');
 
     var p = item.product;
-    miniFullLink.href = productUrl(p, item.color);
+    var initialCol = getColor(p, item.color);
+    miniFullLink.href = productUrl(p, initialCol.name);
+    renderMiniGallery(p, initialCol);
 
     var picker = Picker.create(p, {
       color: item.color,
@@ -205,6 +214,7 @@
       onColorChange: function (col) {
         item.color = col.name;
         item.mediaEl.innerHTML = Garment.renderProduct(p, col);
+        renderMiniGallery(p, col);
         miniFullLink.href = productUrl(p, col.name);
       },
       onAdd: function (r) {
@@ -219,7 +229,6 @@
 
     miniBody.innerHTML =
       '<div class="mini-header">' +
-        (p.badge ? '<span class="mini-badge">' + esc(p.badge) + '</span>' : '') +
         '<div class="mini-title-row">' +
           '<h2 class="mini-title">' + esc(p.name) + '</h2>' +
           '<div class="mini-price">' + money(p.price) + '</div>' +
@@ -292,20 +301,10 @@
       var isCenter = (i === activeIdx && dist < 0.35);
       var opacity = dist > 2.85 ? Math.max(0, 1 - (dist - 2.85) / 0.55) : 1;
 
-      // In Mini Single mode: active garment glides cleanly to spacious left spotlight, others fade out
+      // In Mini Single mode: smoothly fade out ALL hanging garments & hangers so only the clean Gallery Card is shown
       if (detailProgress > 0.001) {
-        if (i === activeIdx) {
-          var focusX = mobile ? cx : geo.w * 0.25;
-          var focusY = mobile ? geo.drop * 0.55 : railY(focusX);
-          var focusScale = mobile ? 1.0 : 1.42;
-          hx = hx + (focusX - hx) * detailProgress;
-          hy = hy + (focusY - hy) * detailProgress;
-          scale = scale + (focusScale - scale) * detailProgress;
-          opacity = 1;
-        } else {
-          opacity = opacity * (1 - detailProgress);
-          hx += sign * 70 * detailProgress;
-        }
+        opacity = opacity * (1 - detailProgress);
+        hx += sign * 50 * detailProgress;
       }
 
       var tx = hx - geo.itemW * 0.54;
@@ -602,6 +601,7 @@
     centerCount = document.getElementById('centerCount');
     centerPips = document.getElementById('centerPips');
     miniSingle = document.getElementById('miniSingle');
+    miniGallery = document.getElementById('miniGallery');
     miniBody = document.getElementById('miniBody');
     miniBack = document.getElementById('miniBack');
     miniFullLink = document.getElementById('miniFullLink');
