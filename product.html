@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product — SLOUCH</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/product.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <a class="logo" href="index.html">SLOUCH</a>
+        <nav class="main-nav" aria-label="Main">
+            <a href="index.html">New in</a>
+            <a href="index.html#collection">Classics</a>
+            <a href="index.html#collection">Pastels</a>
+            <a href="index.html#collection">Earth Tones</a>
+        </nav>
+        <div class="header-actions">
+            <button class="icon-btn" type="button" aria-label="Search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            </button>
+            <button class="icon-btn cart-btn" type="button" aria-label="Open cart">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+                <span class="cart-count is-empty">0</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="pdp" id="pdp">
+        <!-- filled by js/product.js -->
+    </main>
+
+    <!-- ================= CART DRAWER ================= -->
+    <aside class="drawer" id="cartDrawer" aria-hidden="true">
+        <div class="drawer-backdrop" data-close></div>
+        <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+            <div class="drawer-head">
+                <h2 id="cartTitle">Your bag <span class="drawer-count"></span></h2>
+                <button class="icon-btn drawer-close" type="button" data-close aria-label="Close cart">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+                </button>
+            </div>
+            <div class="drawer-body">
+                <ul class="cart-list"></ul>
+                <div class="cart-empty">
+                    <strong>Your bag is empty</strong>
+                    Pick something off the rail.
+                    <br><button class="btn btn-ghost" type="button" data-close>Keep browsing</button>
+                </div>
+            </div>
+            <div class="drawer-foot">
+                <div>
+                    <p class="ship-text"></p>
+                    <div class="ship-bar"><span></span></div>
+                </div>
+                <div class="subtotal-row"><span>Subtotal</span><span class="cart-subtotal"></span></div>
+                <button class="btn btn-primary checkout-btn" type="button">Checkout <span class="arrow" aria-hidden="true">→</span></button>
+                <p class="drawer-note">Shipping &amp; taxes calculated at checkout.</p>
+            </div>
+        </div>
+    </aside>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="js/data.js"></script>
+    <script src="js/garments.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/swing.js"></script>
+    <script src="js/picker.js"></script>
+    <script src="js/product.js"></script>
+</body>
+
+</html>
